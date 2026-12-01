@@ -6,8 +6,8 @@
         "scripts/gate.json"
       ],
       "files": {
-        "scripts/gate.json": "854830e5c5082df1862a1c2bc84e5b28ddcdfda49215a40aaa4c77eb358abcc7",
-        "scripts/gate.py": "d65ae785079f27cd2083c034b7c68b2248f9df41cd704d63d1a4677a5fdd3977",
+        "scripts/gate.json": "ea2881102dd2645d66ba2b0d08c011167cf4a672a7e0f60c505271e5bafd9d4e",
+        "scripts/gate.py": "5e2be34892e0cd53427284bfcaabf3c613e7b29a28a70f65c36ea0ea94554af8",
         "scripts/implementations/chock_scan/__init__.py": "2b874f5489fb4b059b06556e17224cc796086db1deb38eb360fa645614b3bf05",
         "scripts/implementations/chock_scan/yamlpath.py": "0655dd360885d27adb99f08f372a9f00a9c5dcae715e30869338c8bc06b2b675",
         "scripts/implementations/chock_scan/yamlpath_block.py": "d460f7b82fb9bf38381951c14b37729397a5715773eab794dcdacfb67df683e9",
@@ -16,21 +16,24 @@
         "scripts/implementations/chock_scan/yamlpath_flow.py": "b4fe4b51b62270fab6d81cac78e2fd9ed7de7096df4cf72b751f44f4411f97ae",
         "scripts/implementations/chock_scan/yamlpath_scalar.py": "eb688c83caa188fa6cb5a92393ffbfe56ea89ea1691d1115107a5bcf3f0647ff",
         "scripts/implementations/dkscan/cmdrules.py": "ea079174dc93207ebeb51939f04317930ec1f7227f4db84504ee7b347e947099",
-        "scripts/implementations/dkscan/compose.py": "c2ce3dafbd2c29ee1ff0aa038afe64c59928cfe40d2f8c37fb66a77745968480",
+        "scripts/implementations/dkscan/compose.py": "2a2a12ccb5081f34b763d34ae2279fb02b549752739b6c1fb231d7f7a251667c",
         "scripts/implementations/dkscan/composeyaml.py": "39b9df0c3354dd70d928c54a69b157d292e70844b3c1a925454b435831c957bb",
         "scripts/implementations/dkscan/context.py": "933e0306d69ee37215f637e4cc7e8710196449c10f21ab34da5da6a8adaeae72",
+        "scripts/implementations/dkscan/data/debug-caps.json": "d75da276519c0db47fcc434d53b4e67ad339c6c7c974506f57d85424f0923792",
+        "scripts/implementations/dkscan/data/dev-compose-files.json": "984e90f8b9db754bd0c5c9ed46a025a024866a9c59b4134c4bfb544bdf96f80e",
         "scripts/implementations/dkscan/data/floating-tags.json": "1c167ad2eae4ea6723857c41fb35cdc247e4f9dca86a8af343f51120a72a08b3",
+        "scripts/implementations/dkscan/data/refused-caps.json": "8f65a6cf023fc3c81f32d84e44eb33f7e80bd0a3db7d9ce4471e618da78960f2",
         "scripts/implementations/dkscan/dockerfile.py": "43c55bc565433047c34e48547bd1e4108f4755d07031988a8fb4b8683049725d",
-        "scripts/implementations/dkscan/dockerrules.py": "c5d3410a712af4ad44f406a52e8b2c99b382d73965c006e5dbf3dc0b92a8a5f0",
+        "scripts/implementations/dkscan/dockerrules.py": "4a8313685d22bafa686db893d86ee1ca6c16e3fdc394b1983a341882c15e2ecd",
         "scripts/implementations/dkscan/heredoc.py": "596daf364cb20890948f3671e416b10eaaab705663d4322d40ddb3408f78e5e7",
         "scripts/implementations/dkscan/images.py": "4a91151c34801626b54385b5c6f8a133c14defabc89ae7693ce6eb204b4bbe2c",
         "scripts/implementations/dkscan/resolve.py": "7c5a6be6ab9fde3a041eec75a3888cf07def8b3edfe1942729e7eacda722fe68",
-        "scripts/implementations/dkscan/rules.py": "c80a87bd476168eed72ddcdaa7329477d3e9c7f2479ab2e02b3296a6c159b12c",
+        "scripts/implementations/dkscan/rules.py": "f45bf6e5e11443d4d267bc2968744b91a12663e76366a1ea2b7e6cd05c82ad2e",
         "scripts/implementations/dkscan/secrets.py": "c3b090480d1b3a3cdfa549bb1f4c203d57c765408119ae65d295e2ff896ec798",
         "scripts/implementations/dkscan/shell.py": "509a5bac1fa9a5e4156bbb32041e74f5f5e91a201e4f18c379d3ba59484f1eab",
         "scripts/implementations/dkscan/shellrules.py": "2b367391d024837dbc48f699209453ac2f0145e2c40ec13a32c36951a1e623aa",
-        "scripts/implementations/dkscan/stages.py": "3267e35414acaede2259de58ca295181c35aa42e332712f43d9cfa25a68e2da1",
-        "scripts/implementations/dockerfile-compose-security-gate.py": "dcd81a6c80f3337b14a441e772f3b030354daa95d43a63077b230900b05aa4ed"
+        "scripts/implementations/dkscan/stages.py": "781f1c0dca770cc88c2315392d9e29e950c61243185a513d3e618513c09d1e89",
+        "scripts/implementations/dockerfile-compose-security-gate.py": "cbcb2eeb5d081ae286e22bbb0ddc8aac84e0f14da09bbe0e45e113367857c829"
       },
       "timeout": 30
     }

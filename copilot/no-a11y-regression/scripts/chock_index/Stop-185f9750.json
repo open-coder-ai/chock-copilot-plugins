@@ -7,12 +7,13 @@
         "--stop"
       ],
       "files": {
-        "scripts/gate.json": "dcea6de2ad0d3a60c1d930e0612d377b8efe6f8e49ac0d5e8871f94aa5b55788",
-        "scripts/gate.py": "d65ae785079f27cd2083c034b7c68b2248f9df41cd704d63d1a4677a5fdd3977",
-        "scripts/implementations/data/element_requirements.json": "39a6acec2986c552a6db9da59bd52c4d156aaab62dc72778f4c9fea2986b0ea7",
+        "scripts/gate.json": "a42d869c85289a2647da1539e7e890ddca1cc8145c602ab7d47f9647dd03cd62",
+        "scripts/gate.py": "5e2be34892e0cd53427284bfcaabf3c613e7b29a28a70f65c36ea0ea94554af8",
+        "scripts/implementations/a11y_waiver.py": "76aefce7d45dd8f20b0b806c4abd525e5a1623b923e0c557e364c150ade73bb8",
+        "scripts/implementations/data/element_requirements.json": "4c29b1d780899aa26fdd5fc1b4065e04aa66fe6e27ca58a2ddaefdb224326cb5",
         "scripts/implementations/data/uninformative_names.json": "834f0f8a91decfd39dd80519b999294ff522d7a5b37dc98747af1b6952933082",
-        "scripts/implementations/no-a11y-regression-pre-commit.py": "e78ad42007cd99140cb875316a926e924266273d7bd3fc85fda82ba334476630",
-        "scripts/implementations/no-a11y-regression-write.py": "7460f3a81546e338b6ce1bb4b339f8f51b8571bd9eae015ae078941398c384a7"
+        "scripts/implementations/no-a11y-regression-pre-commit.py": "d10fa6e38b11edf5accc86cf161309f17b710c440cad5fcd838eb34b285076a8",
+        "scripts/implementations/no-a11y-regression-write.py": "8bbf0f27b784e06c8c119162c14f6840d4adb0136593cbb1aeec33190dddae8e"
       },
       "timeout": 30
     }

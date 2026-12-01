@@ -1034,7 +1034,7 @@ def dlog_path_print(path, cwd, repo):
 
 def dlog_target(event, repo):
     """What a tool call touched, as a fingerprint: `server/tool`, a command's print, a path's; None off a tool call."""
-    if getattr(event, 'event', None) != 'pre_tool':
+    if getattr(event, 'event', None) not in ('pre_tool', 'skill_shell'):
         return None
     tool = str(getattr(event, 'tool', None) or '')
     mcp = _DLOG_MCP_TOOL.match(tool)
@@ -1070,7 +1070,7 @@ _DLOG_SYNC_LOG = ('log', 'gate-events.jsonl')
 
 _DLOG_PLUGIN_LOG = ('log', 'events.jsonl')
 
-_DLOG_TARGET_FLAGS = ('--guard', '--gate', '--tool-call', '--record')
+_DLOG_TARGET_FLAGS = ('--guard', '--gate', '--tool-call', '--record', '--prompt-submit')
 
 _DLOG_GATE_FLAG = '--gate'
 
@@ -1080,9 +1080,9 @@ _DLOG_MANIFEST_DEPTH = 3
 
 _DLOG_SPOKEN = {'deny': 'block', 'escalate': 'ask', 'warn': 'warn'}
 
-_DLOG_EVENT_LOGGED = {'pre_tool': 'tool_use'}
+_DLOG_EVENT_LOGGED = {'pre_tool': 'tool_use', 'skill_shell': 'tool_use'}
 
-_DLOG_SURFACE = {'pre_tool': 'pre-tool-use', 'stop': 'stop'}
+_DLOG_SURFACE = {'pre_tool': 'pre-tool-use', 'skill_shell': 'pre-tool-use', 'stop': 'stop', 'prompt_submit': 'prompt-submit'}
 
 _DLOG_NO_RULE = 'no rule matched'
 
@@ -1190,7 +1190,7 @@ def log_decision(argv, event, decision, judged, context):
         runtime = globals().get('__file__') or sys.argv[0]
         route = runtime_route(runtime)
         source, rule, started, stages = judged
-        gate_wrote = event.event != 'pre_tool' or last_state(GATE_LAST).get('code') in _DLOG_GATE_LOGGED_CODES
+        gate_wrote = event.event not in ('pre_tool', 'skill_shell') or last_state(GATE_LAST).get('code') in _DLOG_GATE_LOGGED_CODES
         if route == DLOG_ROUTE_SYNC and _DLOG_GATE_FLAG in argv and (source in (None, 'gate')) and gate_wrote:
             return
         agent = str(getattr(event, 'agent', None) or 'unknown')
@@ -1318,13 +1318,33 @@ def created_text(event):
     tool_input = _edit_call_input(event)
     return next((text for text in map(tool_input.get, _CREATE_KEYS) if isinstance(text, str)), None)
 
+def without_moved(added, removed):
+    """`added` lines minus those a removed line equals once stripped: a moved or re-indented line is not added.
+
+    One for one: each removed line cancels at most one added line, so a copy that keeps its original stays.
+    """
+    budget = {}
+    for line in removed:
+        budget[line.strip()] = budget.get(line.strip(), 0) + 1
+    kept = []
+    for line in added:
+        if budget.get(line.strip()):
+            budget[line.strip()] -= 1
+        else:
+            kept.append(line)
+    return kept
+
 def added_from_event(event):
-    """What an edit call introduces -- what `added_lines` means for it -- or {} for any other call."""
+    """What an edit call introduces -- what `added_lines` means for it -- or {} for any other call.
+
+    The lines of its new text that its old text does not already hold, so a line it only moves is not added.
+    """
     replacements = edit_replacements(event)
     path = getattr(event, 'path', None)
     if replacements is None or not path:
         return {}
-    return {str(path): '\n'.join((new for _, new, _ in replacements))}
+    added = [line for old, new, _ in replacements for line in without_moved(new.splitlines(), old.splitlines())]
+    return {str(path): '\n'.join(added)}
 
 _PATCH_SPACE = '\t\n\x0b\x0c\r \x85\xa0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u2028\u2029\u202f\u205f\u3000'
 
@@ -1493,7 +1513,7 @@ def _patch_not_empty(state, text):
         _patch_refuse(state['number'], text, 'a hunk has no lines')
 
 def _patch_chunk(op, context=None):
-    chunk = {'context': context, 'old': [], 'new': [], 'pairs': [], 'eof': False, 'added': []}
+    chunk = {'context': context, 'old': [], 'new': [], 'pairs': [], 'eof': False, 'added': [], 'removed': []}
     op['body'].append(chunk)
     return chunk
 
@@ -1529,6 +1549,8 @@ def _patch_change(op, line):
         chunk['new'].append(text)
     if kind == '+':
         chunk['added'].append(text)
+    elif kind == '-':
+        chunk['removed'].append(text)
     return True
 
 def _patch_update_line(state, op, line):
@@ -1657,7 +1679,7 @@ def patch_added(event):
         if op == 'add':
             added[key] = '\n'.join(body)
         elif op == 'update':
-            lines = [line for chunk in body for line in chunk['added']]
+            lines = without_moved([line for chunk in body for line in chunk['added']], [line for chunk in body for line in chunk['removed']])
             added[key] = '\n'.join(filter(None, (added.get(key, ''), *lines)))
     return added
 
@@ -1680,10 +1702,34 @@ def runner_outcome(returncode, stderr):
     outcome = _EXIT_OUTCOME.get(returncode, GATE_ERRORED)
     return (outcome, '' if outcome == GATE_CLEAN else (stderr or '').strip())
 
+def ask_reason(policy, message, noun):
+    """What a person is shown on an ask: the policy and its own message, never the matched text or the tool argument."""
+    message = (message or '').strip()
+    return f'Chock policy {policy} asks: {message}' if message else f'Chock policy {policy} asks before this {noun}.'
+
+def _spec(gate):
+    try:
+        spec = json.loads(gate.read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return {}
+    return spec if isinstance(spec, dict) else {}
+
+def asked_message(gate, message):
+    """What the ask says: a script gate's first non-empty stderr line (the runner already made it inert; its own "chose to ask" filler is no words), else the spec's message.
+
+    The rest of the runner's text is per-match lines, which carry the written text and stay out.
+    """
+    spec = _spec(gate)
+    first = next((line.strip() for line in (message or '').splitlines() if line.strip()), '')
+    named = str((spec.get('params') or {}).get('script', '')).replace('\\', '/').rsplit('/', 1)[-1]
+    if spec.get('kind') == 'script' and first and (first != f'{named} chose to ask'):
+        return first
+    return str(spec.get('message') or '').strip()
+
 def gate_decision(outcome, message, gate):
     """The decision an outcome earns, or None when the gate allowed: deny, escalate (ask) or warn."""
     policy = gate.parent.parent.name
-    spoken = {GATE_BLOCKED: (VERDICT_DENY, message or f'Blocked by chock policy: {policy}'), GATE_ASKED: (VERDICT_ESCALATE, message or f'Chock policy {policy} asks before this write.'), GATE_WARNED: (VERDICT_WARN, message or f'Chock policy {policy} warns about this write.'), GATE_ERRORED: (VERDICT_DENY, f'chock could not check this write: {message}. Refusing rather than reporting an allow it never established.')}
+    spoken = {GATE_BLOCKED: (VERDICT_DENY, message or f'Blocked by chock policy: {policy}'), GATE_ASKED: (VERDICT_ESCALATE, ask_reason(policy, asked_message(gate, message), 'write')), GATE_WARNED: (VERDICT_WARN, message or f'Chock policy {policy} warns about this write.'), GATE_ERRORED: (VERDICT_DENY, f'chock could not check this write: {message}. Refusing rather than reporting an allow it never established.')}
     return spoken.get(outcome)
 
 OUTSIDE_KEY = 'outside_repo'
@@ -2457,7 +2503,7 @@ def repo_stop_named_roots(event):
 
 def repo_stop_refusal(event):
     """`stopped: <reason>` when a stop reaches this pre-tool call's agent, else None. An unreadable stop refuses."""
-    if getattr(event, 'event', None) != 'pre_tool':
+    if getattr(event, 'event', None) not in ('pre_tool', 'skill_shell'):
         return None
     agent, projects = (getattr(event, 'agent', None), repo_stop_projects(event))
     near = repo_stop_near(event, projects)
@@ -2744,6 +2790,8 @@ _TOOL_CALL_CEILING = {'block': 'deny', 'ask': 'escalate', 'warn': 'warn'}
 
 _TOOL_CALL_RANK = {'warn': 0, 'escalate': 1, 'deny': 2}
 
+_TOOL_CALL_DEFAULT_MESSAGE = 'blocked by a chock tool_call gate'
+
 _TOOL_CALL_UNDECIDED = ' -- refusing rather than allowing what it never judged'
 
 def _flag_path(argv, flag):
@@ -2758,7 +2806,7 @@ def tool_call_matches(globs, tool):
     return any((_chock_fnmatch.fnmatchcase(tool, str(glob)) for glob in globs))
 
 def _tool_call_refusal(spec, spoken):
-    return spoken or str(spec.get('message') or '').strip() or 'blocked by a chock tool_call gate'
+    return spoken or str(spec.get('message') or '').strip() or _TOOL_CALL_DEFAULT_MESSAGE
 
 def _tool_call_regex(spec, tool_input, deadline, policy):
     """`deny` verdict when the input, as JSON text, matches the gate's `content_pattern`.
@@ -2820,6 +2868,12 @@ def _tool_call_capped(spec, verdict):
         return verdict
     return (min(verdict[0], ceiling, key=_TOOL_CALL_RANK.__getitem__), verdict[1])
 
+def asked_as_policy(verdict, policy, noun, bare):
+    """`verdict`, when an ask, worded `Chock policy <id> asks: <its message>`; `bare` is the gate's no-message default."""
+    if verdict is None or verdict[0] != 'escalate':
+        return verdict
+    return (verdict[0], ask_reason(policy, '' if verdict[1] == bare else verdict[1], noun))
+
 def _tool_call_spec(gate):
     """The compiled gate as a dict, or (None, refusal) when the install is broken."""
     if not gate.exists():
@@ -2852,9 +2906,92 @@ def evaluate_tool_call(argv, event):
     if TOOL_CALL_EVENT in spec.get('on', []) and tool_call_matches((spec.get('params') or {}).get('tools', []), str(event.tool or '')):
         policy = gate.parent.parent.name
         verdict = _tool_call_capped(spec, _tool_call_verdict(spec, root, event, engine_deadline(), policy))
+        verdict = asked_as_policy(verdict, policy, 'call', _TOOL_CALL_DEFAULT_MESSAGE)
     if spec.get('kind') in _TOOL_CALL_NEEDS_SESSION:
         session_record(root, event, 'pre', _TOOL_CALL_BLOCKED if verdict and verdict[0] == 'deny' else None)
     return verdict
+
+PROMPT_SUBMIT_FLAG = '--prompt-submit'
+
+PROMPT_SUBMIT_EVENT = 'prompt_submit'
+
+_PROMPT_REGEX_KIND = 'content_regex'
+
+_PROMPT_SCRIPT_KIND = 'script'
+
+_PROMPT_DEFAULT_MESSAGE = 'blocked by a chock prompt_submit gate'
+
+_PROMPT_EXIT_VERDICTS = {0: None, 1: 'deny', 3: 'escalate', 4: 'warn'}
+
+def _prompt_message(spec):
+    return str(spec.get('message') or '').strip() or _PROMPT_DEFAULT_MESSAGE
+
+def _prompt_spec(gate):
+    """The compiled gate as a dict, or (None, refusal) when the install is broken."""
+    if not gate.exists():
+        return (None, f'chock gate {gate} is missing, so this prompt cannot be checked. Run `chock sync --repo .` to rebuild the compiled gates.')
+    try:
+        return (json.loads(gate.read_text(encoding='utf-8')), None)
+    except (OSError, ValueError) as exc:
+        return (None, f'chock could not read {gate}: {type(exc).__name__}{_TOOL_CALL_UNDECIDED}')
+
+def _prompt_regex(spec, prompt, deadline, policy):
+    """`deny` verdict when the prompt matches the gate's `content_pattern`, under the engine's pattern deadline."""
+    pattern = str((spec.get('params') or {}).get('content_pattern', ''))
+    judge = pattern_judge()
+    try:
+        hits, why = judge_patterns(judge, [(pattern, [prompt])], min(PATTERN_SECONDS, engine_remaining(deadline)))
+    finally:
+        close_judge(judge)
+    if why:
+        return ('deny', f'content_regex gate {policy}: {why}{_TOOL_CALL_UNDECIDED}')
+    return ('deny', _prompt_message(spec)) if hits[0] else None
+
+def _prompt_script(spec, root, payload, deadline, policy):
+    """Run the policy's script on `payload`; only its exit code is used, never its output."""
+    named = str((spec.get('params') or {}).get('script', ''))
+    script = _chock_Path(root) / named
+    refusing = f'chock prompt_submit gate {policy}: script'
+    if not script.is_file():
+        return ('deny', f'{refusing} not installed{_TOOL_CALL_UNDECIDED}')
+    argv, env = isolated_child([sys.executable, str(script)])
+    try:
+        proc = run_tree(argv, input=json.dumps(payload), capture_output=True, text=True, encoding='utf-8', errors='replace', cwd=str(root), env=env, timeout=time_left(deadline, argv), check=False)
+    except _chock_subprocess.TimeoutExpired as exc:
+        return ('deny', f'{refusing} gave no verdict within {allowed_seconds(exc)}{_TOOL_CALL_UNDECIDED}')
+    except OSError as exc:
+        return ('deny', f'{refusing} could not run ({type(exc).__name__}){_TOOL_CALL_UNDECIDED}')
+    if proc.returncode in _PROMPT_EXIT_VERDICTS:
+        verdict = _PROMPT_EXIT_VERDICTS[proc.returncode]
+        return None if verdict is None else (verdict, _prompt_message(spec))
+    return ('deny', f'{refusing} exited {proc.returncode}{_TOOL_CALL_UNDECIDED}')
+
+def _prompt_verdict(spec, root, event, deadline, policy):
+    """None to allow, else (verdict, message) for this prompt; a prompt it cannot read refuses."""
+    prompt = getattr(event, 'prompt', None)
+    if not isinstance(prompt, str):
+        return ('deny', f'chock prompt_submit gate {policy}: the client sent no prompt text{_TOOL_CALL_UNDECIDED}')
+    kind = spec.get('kind')
+    if kind == _PROMPT_REGEX_KIND:
+        return _prompt_regex(spec, prompt, deadline, policy)
+    if kind == _PROMPT_SCRIPT_KIND:
+        payload = {'event': PROMPT_SUBMIT_EVENT, 'repo_root': str(root), 'prompt': prompt, 'session': session_for(event, root)}
+        return _prompt_script(spec, root, payload, deadline, policy)
+    return ('deny', f'chock prompt_submit gate: kind {kind!r} cannot judge a prompt{_TOOL_CALL_UNDECIDED}')
+
+def evaluate_prompt_submit(argv, event):
+    """The decision a prompt_submit gate earns this prompt, or None: `--prompt-submit <gate>` names the gate."""
+    gate = _flag_path(argv, PROMPT_SUBMIT_FLAG)
+    if gate is None or event.event != PROMPT_SUBMIT_EVENT:
+        return None
+    spec, broken = _prompt_spec(gate)
+    if spec is None:
+        return ('deny', broken)
+    if PROMPT_SUBMIT_EVENT not in spec.get('on', []):
+        return None
+    policy = gate.parent.parent.name
+    verdict = _prompt_verdict(spec, repo_root_for(event, gate), event, engine_deadline(), policy)
+    return asked_as_policy(_tool_call_capped(spec, verdict), policy, 'prompt', _PROMPT_DEFAULT_MESSAGE)
 
 MULTI_FLAG = '--multi'
 

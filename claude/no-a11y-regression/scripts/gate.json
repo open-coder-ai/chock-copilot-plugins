@@ -4,7 +4,7 @@
     "tool_use"
   ],
   "action": "block",
-  "message": "A markup write retracts an accessibility name the file already carried (alt emptied, aria-label removed, aria-hidden added, flagged element deleted). Restore it, or say the element is decorative where a reviewer sees it.",
+  "message": "A markup write retracts an accessibility name the file already carried (alt emptied, aria-label removed, aria-hidden added, flagged element deleted). Restore it. If it is intended, a person records it in .chock/a11y-waivers.json in their own commit; an agent asks and never writes it.",
   "params": {
     "script": "implementations/no-a11y-regression-write.py"
   },
