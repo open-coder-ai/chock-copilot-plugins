@@ -1,0 +1,17 @@
+{
+  "name": "block-commit-trailers",
+  "description": "A repo lists the commit trailers it will not accept in .chock/commit-trailers.json (Co-Authored-By naming an agent, Generated-by). A commit-msg hook reads the final trailer block as git interpret-trailers does and asks on a banned key, case-insensitive, with an optional value regex. No list allows all. A person answers with CHOCK_ALLOW. An agent's commit is refused. Misses: CI does not run this check, and a message that never passes through git commit is not read. [Advisory skill only; enforcement needs chock installed in the repo.]",
+  "keywords": [
+    "chock",
+    "policy-as-code",
+    "rule",
+    "advise"
+  ],
+  "version": "0.1.0",
+  "author": {
+    "name": "chock-core"
+  },
+  "homepage": "https://chock.sh",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/open-coder-ai/chock-catalog"
+}

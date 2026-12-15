@@ -25,7 +25,7 @@
         "scripts/egress_exfil.py": "bbd70050b3d601a203cfe2081cbd18f8d8f63ffb2a998bc977388c42a2ff2c31",
         "scripts/egress_http.py": "373e490195360bd0c20fd21f6d8c52958fdea6ed17a449b9ba944d32bddcb642",
         "scripts/egress_scan.py": "a265057eef017b2fa50cb41d05dc65a3b3f69e4db0ca512d4d92c79df30a9cfb",
-        "scripts/egress_upload.py": "42c79f24ae0ce00c5d74e2a2e5fdfdf15b362d90d30d375c2ddb68b46cb225fd"
+        "scripts/egress_upload.py": "9bcf3811e4c4092b40fddcf4de6cbe10d46e3094d26966ac955bd05a42d7315a"
       },
       "timeout": 30
     }

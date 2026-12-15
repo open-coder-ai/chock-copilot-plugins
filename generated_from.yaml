@@ -1,8 +1,8 @@
 catalog:
   repository: open-coder-ai/chock-catalog
-  ref: "1509086e5bee4e5704c789ef97250af5825999ff"
-  sha: "1509086e5bee4e5704c789ef97250af5825999ff"
+  ref: "aae2989c4412edda4a053cc71470fe5a00274bed"
+  sha: "aae2989c4412edda4a053cc71470fe5a00274bed"
 framework:
   repository: open-coder-ai/chock
-  ref: "cd5ab4b5459588a51175b062f9fa6e50138e1d58"
-  sha: "cd5ab4b5459588a51175b062f9fa6e50138e1d58"
+  ref: "22c9da556d6f287c6a68597b2f83e36ca3fe7cc4"
+  sha: "22c9da556d6f287c6a68597b2f83e36ca3fe7cc4"

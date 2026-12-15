@@ -26,7 +26,7 @@
         "scripts/implementations/sbf_json.py": "3879b345b163ce214d83b3ba2457a6d6e8b0edcc8a9eff575b8d207cd58306a6",
         "scripts/implementations/sbf_judge.py": "33ef072d5659da980bf2c166a382fa6d88e4d79601ebcd2f703d1277ec34cfe8",
         "scripts/implementations/sbf_keys.py": "3801b2c9dfe8057fe1ba7cf699449eb9c9f9e40b7c050a9397a04d528ebd128f",
-        "scripts/implementations/sbf_names.py": "3990b5d2f9a64da0a7d7fc936dc1ca69c8f54bf6e44f49214d4aeaa4377e6a14",
+        "scripts/implementations/sbf_names.py": "6239af36cc2e269001853217cdfa7903a16c044f7efae7c8716f7bf66945e677",
         "scripts/implementations/sbf_text.py": "b787db1d15fea7599395f97382b158a0e5a1eb9d8c55cb63e0dd4653b87d7617",
         "scripts/implementations/scan-secret-files-gate.py": "c456876bc51cb4184f4afb1a27041783dd764cc817b37a6debdd63f662564764"
       },

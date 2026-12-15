@@ -1,0 +1,13 @@
+{
+  "kind": "script",
+  "on": [
+    "commit",
+    "tool_use"
+  ],
+  "action": "block",
+  "message": "task-scope: this change is outside the task's scope (the reason is above). Revert it, or record it as one line in .followups.md, or ask the person to widen the scope in .chock/task-scope.",
+  "params": {
+    "script": "implementations/task-scope-gate.py"
+  },
+  "script_base": "gate"
+}
