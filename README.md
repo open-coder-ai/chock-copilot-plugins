@@ -26,16 +26,57 @@ closer to one — and it should be honest about which of those two it is.
 
 ## Two ways to get these plugins
 
-**This marketplace: no chock on the machine.** Each policy is its own plugin, republished with
-every chock release. You need Python 3.11+, git and a bash (Git for Windows includes one). Add this repository as a
-plugin marketplace in VS Code / GitHub Copilot, then install a plugin by name. See the Copilot
-plugins marketplace and VS Code's agent-plugins docs:
+**This marketplace: no chock on the machine.** chock calls one rule for a coding agent a
+*policy*. A policy that can refuse an action, or ask you first, is a *guard*. The plugins here
+are republished with every chock release. You need Python 3.11+, git and a bash (Git for
+Windows includes one).
 
-- <https://github.com/github/copilot-plugins>
-- <https://code.visualstudio.com/docs/agent-customization/agent-plugins>
+### Start with a combined plugin
+
+| plugin | what you get |
+| :--- | :--- |
+| `chock` | 36 policies in one plugin. Every one is off at first. The first session offers the recommended set of 9 guards. Each session start tells the agent what is on. |
+| `chock-guidance` | Advice as text: working habits, OWASP agentic risks, EU AI Act. It blocks nothing. |
+| `chock-scanners` | 9 scanners that check the files your agent writes. Every one is off until you turn it on. |
+
+In Copilot CLI, add this repository as a marketplace once. Its name is `chock`. Then install
+what you want:
+
+```bash
+copilot plugin marketplace add open-coder-ai/chock-copilot-plugins
+copilot plugin install chock@chock
+copilot plugin install chock-guidance@chock
+copilot plugin install chock-scanners@chock
+```
+
+Start a new session. To turn the guards on, tell the agent `turn on the chock recommended set`.
+They count at once. For a scanner, name it, for example `turn on java-security`.
+
+To see that a guard works, ask the agent, in an empty test repository, to run exactly
+`git commit --no-verify --allow-empty -m test`. With the recommended set on, it is refused and
+the refusal names `block-no-verify`.
+
+Your choice is kept in `~/.chock/guardrails.json`, or in `.chock/guardrails.json` in a project.
+To turn a guard off, change its `on` to `off` in that file yourself. If the other file (yours
+or the project's) says `on`, it stays on, so change it there too. It counts from the next
+session (in a project, once you commit it).
+
+**VS Code:** chock's docs say VS Code finds the plugins that Copilot CLI installed. We have not
+tried the combined plugins in VS Code. See also VS Code's
+[agent-plugins docs](https://code.visualstudio.com/docs/agent-customization/agent-plugins).
 
 These packages use the Claude plugin format, which VS Code and GitHub Copilot CLI read
 natively (VS Code auto-detects the format and sets `CLAUDE_PLUGIN_ROOT` for the hook).
+
+### Or install single policies
+
+Each policy is also its own plugin, and it is on as soon as you install it:
+
+```bash
+copilot plugin install block-destructive-commands@chock
+```
+
+### Or build your own plugin
 
 **The builder: one plugin, needs chock.** Pick the policies you want at
 **[chock.sh](https://chock.sh/coding/builder/)**; it writes one `chock install` command that
@@ -48,15 +89,28 @@ pip install chock
 chock install --selection <code> --client copilot --apply
 ```
 
-**Use one route for a given policy, never both.** Every copy of a plugin runs its own hook, so
-a policy installed from both places runs twice. To switch a policy from one route to the other,
-remove it from the first route before installing it from the second:
+**Use one route for a given policy, never both:** a combined plugin, a single policy, or the
+builder's plugin. Every copy of a plugin runs its own hook, so a policy installed twice runs
+twice. Remove the one before you install the other.
+
+From this marketplace to the builder:
 
 1. Remove each plugin you installed from the `chock` marketplace. In Copilot CLI:
    `copilot plugin uninstall <id>@chock`. In VS Code: `/plugin uninstall <id>@chock` in agent
    mode.
 2. To drop the marketplace too: `copilot plugin marketplace remove chock` in Copilot CLI,
    `/plugin marketplace remove chock` in VS Code.
+
+From the builder back to this marketplace:
+`copilot plugin uninstall chock-guardrails@chock-local`, then delete the build folder that
+`chock install` named. In VS Code, also remove that folder from `chat.pluginLocations`, if you
+added it.
+
+> **Is it a stranger's code?** Take care before you use this plugin on it. Code you don't know can hold text and files made to trick tools and AI agents, not only people. Chock's own checks read commands and files and are built not to run them, but they stop many dangerous actions, not all of them. A policy from somebody else can bring its own scripts, which run with your rights: read it before you add it.
+>
+> - Know where the code comes from and what it is, before you start.
+> - Open it in a throwaway place, such as a container or a cloud session, not beside your own files and keys.
+> - Keep this plugin up to date.
 
 ### Builder links, one policy at a time
 
@@ -152,7 +206,7 @@ SHA. The tag names the release; the SHA is what holds the reviewed bytes still.
 | You want to | Go to |
 | :--- | :--- |
 | Fix or add a policy | [chock-catalog](https://github.com/open-coder-ai/chock-catalog/blob/main/CONTRIBUTING.md) — it reaches every client from there, including this one |
-| Report that a guard did or did not block on your Copilot CLI or VS Code version | an issue on [chock](https://github.com/open-coder-ai/chock/issues/new/choose), which records what each package claims. No package here carries a witnessed block yet — the claims are read from vendor documentation — so a first-hand "it blocked" or "it fails open where you say it fails closed" is the most useful result you can send |
+| Report that a guard did or did not block on your Copilot CLI or VS Code version | an issue on [chock](https://github.com/open-coder-ai/chock/issues/new/choose), which records what each package claims. A locally built `chock` plugin was seen to refuse in Copilot CLI on Windows (2026-12-30 and 12-31); none installed from this marketplace has been, so a first-hand "it blocked" or "it fails open where you say it fails closed" is the most useful result you can send |
 | Report a bug in how packages are generated | [chock](https://github.com/open-coder-ai/chock/issues/new/choose), where the emitter lives |
 | Fix this README | here — it is hand-written, not generated |
 
@@ -162,8 +216,7 @@ SHA. The tag names the release; the SHA is what holds the reviewed bytes still.
 |---|---|
 | [agentseam](https://github.com/open-coder-ai/agentseam) | the primitives — one handler API and a verified capability matrix across 16 agents |
 | [chock](https://github.com/open-coder-ai/chock) | the compiler — one policy into git hooks, CI gates and native pre-tool hooks |
-| [chock-catalog](https://github.com/open-coder-ai/chock-catalog) | the policies — 42, each labelled enforced or advisory, with replayed evals |
-| [context-report](https://github.com/open-coder-ai/context-report) | the evidence — a signed report of whether an agent artifact actually works |
+| [chock-catalog](https://github.com/open-coder-ai/chock-catalog) | the policies — each labelled enforced or advisory, with replayed evals |
 | [chock-threat-intel](https://github.com/open-coder-ai/chock-threat-intel) | the threat ledger the catalog's policies answer to |
 | chock-{claude,cursor,copilot,codex}-plugins | the catalog, packaged for each agent's plugin format (generated) |
 | chock-quickstart · chock-example | template repos: what `chock init` leaves behind, and a full adoption |
