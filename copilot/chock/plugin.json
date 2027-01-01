@@ -1,0 +1,24 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "chock",
+  "version": "1.5.0+165e788e55ee",
+  "description": "Chock's guards in one plugin. Friction, not a security boundary. Members: scan-secrets: asks at turn end only. It does not check a file write when it happens; block-secret-store-reads: refuses a matched shell command before it runs; protect-test-integrity: blocks at turn end only. It does not check a file write when it happens; block-no-verify: refuses a matched shell command before it runs; protect-main-branch: advisory only. It is skill text, and nothing stops a violation; protect-ci-workflows: refuses a matched shell command before it runs. Asks at turn end only. It does not check a file write when it happens; pin-github-actions: blocks at turn end only. It does not check a file write when it happens; block-destructive-commands: refuses a matched shell command before it runs; protect-agent-config: refuses a matched shell command before it runs. Blocks at turn end only. It does not check a file write when it happens; agent-devenv-autoexec: blocks at turn end only. It does not check a file write when it happens; verify-dependency-exists: blocks at turn end only. It does not check a file write when it happens; lockfile-integrity: blocks at turn end only. It does not check a file write when it happens; compromised-package-ioc: blocks at turn end only. It does not check a file write when it happens; registry-config: blocks at turn end only. It does not check a file write when it happens; package-lifecycle-scripts: blocks at turn end only. It does not check a file write when it happens; block-unpinned-agent-components: blocks at turn end only. It does not check a file write when it happens; agent-permissions-scan: blocks at turn end only. It does not check a file write when it happens; block-invisible-unicode: blocks at turn end only. It does not check a file write when it happens; protect-commit-privacy: refuses a matched shell command before it runs; block-persistence-shapes: refuses a matched shell command before it runs; ask-credential-switching: refuses a matched shell command before it runs; block-unguarded-agent-spawn: refuses a matched shell command before it runs; block-unapproved-egress: refuses a matched shell command before it runs; block-curl-pipe-sh: refuses a matched shell command before it runs; task-scope: refuses a matched shell command before it runs. Blocks at turn end only. It does not check a file write when it happens; limit-diff-size: advisory only. It is skill text, and nothing stops a violation; block-test-skips: blocks at turn end only. It does not check a file write when it happens; scan-suppression-markers: asks at turn end only. It does not check a file write when it happens; guard-deletion: blocks at turn end only. It does not check a file write when it happens; scan-secrets-prompt: advisory only. It is skill text, and nothing stops a violation; scan-secret-files: blocks at turn end only. It does not check a file write when it happens; scan-secrets-entropy: asks at turn end only. It does not check a file write when it happens; block-hook-bypass-in-files: blocks at turn end only. It does not check a file write when it happens; ask-uncommitted-deletes: refuses a matched shell command before it runs; block-commit-trailers: advisory only. It is skill text, and nothing stops a violation; block-wildcard-agent-permissions: blocks at turn end only. It does not check a file write when it happens. Every member is off until a settings file turns it on.",
+  "author": {
+    "name": "chock-core"
+  },
+  "homepage": "https://chock.sh",
+  "repository": "https://github.com/open-coder-ai/chock-catalog",
+  "license": "Apache-2.0",
+  "keywords": [
+    "chock",
+    "policy-as-code",
+    "bundle"
+  ],
+  "extensions": {
+    "io.github.open-coder-ai": {
+      "artifact": "bundle",
+      "enforcement": "advise",
+      "hooks": "com.github.copilot/hooks/hooks.json"
+    }
+  }
+}

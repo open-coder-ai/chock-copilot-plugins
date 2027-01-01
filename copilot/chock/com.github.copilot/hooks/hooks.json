@@ -1,0 +1,56 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "r=\"${PLUGIN_ROOT:-}\"; [ -n \"$r\" ] || exit 0; [ -f \"$r/scripts/vscode_copilot.py\" ] || { echo 'chock: the plugin root is set but the bundled hook is missing, so this call cannot be checked. Refusing rather than allowing it unchecked.' >&2; exit 2; }; exec git -c 'alias.chock-sh=!set -f; IFS=; test -f $1 || { echo chock: the plugin launcher is missing, so this call cannot be checked. Refusing. >&2; exit 2; }; sh' chock-sh \"$r/scripts/launch.sh\" \"$r/scripts/chock_bundle.py\" --bundle chock --members \"$r/scripts/vscode_copilot.py\" --multi \"$r/scripts/chock_index/Stop-185f9750.json\" --index-sha256 4770d97580a6506561e4b57ac762a727044bd9ed08cea7cc747a5f0bc5ba8a91 --root \"$r\"",
+            "timeout": 45
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "r=\"${PLUGIN_ROOT:-}\"; [ -n \"$r\" ] || exit 0; [ -f \"$r/scripts/vscode_copilot.py\" ] || { echo 'chock: the plugin root is set but the bundled hook is missing, so this call cannot be checked. Refusing rather than allowing it unchecked.' >&2; exit 2; }; exec git -c 'alias.chock-sh=!set -f; IFS=; test -f $1 || { echo chock: the plugin launcher is missing, so this call cannot be checked. Refusing. >&2; exit 2; }; sh' chock-sh \"$r/scripts/launch.sh\" \"$r/scripts/chock_bundle.py\" --verify \"$r/scripts/vscode_copilot.py\" --gate \"$r/scripts/chock-guardrails-protect/gate.json\" --stop",
+            "timeout": 45
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "bash|powershell|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "r=\"${PLUGIN_ROOT:-}\"; [ -n \"$r\" ] || exit 0; [ -f \"$r/scripts/vscode_copilot.py\" ] || { echo 'chock: the plugin root is set but the bundled hook is missing, so this call cannot be checked. Refusing rather than allowing it unchecked.' >&2; exit 2; }; exec git -c 'alias.chock-sh=!set -f; IFS=; test -f $1 || { echo chock: the plugin launcher is missing, so this call cannot be checked. Refusing. >&2; exit 2; }; sh' chock-sh \"$r/scripts/launch.sh\" \"$r/scripts/chock_bundle.py\" --bundle chock --members \"$r/scripts/vscode_copilot.py\" --multi \"$r/scripts/chock_index/PreToolUse-9ae76f0d.json\" --index-sha256 6ef2f16ad3264e8bb6c49158a851767d943077e932d45f15eec666618da27266 --root \"$r\"",
+            "timeout": 45
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "r=\"${PLUGIN_ROOT:-}\"; [ -n \"$r\" ] || exit 0; [ -f \"$r/scripts/vscode_copilot.py\" ] || { echo 'chock: the plugin root is set but the bundled hook is missing, so this call cannot be checked. Refusing rather than allowing it unchecked.' >&2; exit 2; }; exec git -c 'alias.chock-sh=!set -f; IFS=; test -f $1 || { echo chock: the plugin launcher is missing, so this call cannot be checked. Refusing. >&2; exit 2; }; sh' chock-sh \"$r/scripts/launch.sh\" \"$r/scripts/vscode_copilot.py\" --stop-check",
+            "timeout": 45
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "r=\"${PLUGIN_ROOT:-}\"; [ -n \"$r\" ] || exit 0; [ -f \"$r/scripts/vscode_copilot.py\" ] || { echo 'chock: the plugin root is set but the bundled hook is missing, so this call cannot be checked. Refusing rather than allowing it unchecked.' >&2; exit 2; }; exec git -c 'alias.chock-sh=!set -f; IFS=; test -f $1 || { echo chock: the plugin launcher is missing, so this call cannot be checked. Refusing. >&2; exit 2; }; sh' chock-sh \"$r/scripts/launch.sh\" \"$r/scripts/chock_bundle.py\" --session-start \"$r/scripts/vscode_copilot.py\"",
+            "timeout": 45
+          }
+        ]
+      }
+    ]
+  }
+}

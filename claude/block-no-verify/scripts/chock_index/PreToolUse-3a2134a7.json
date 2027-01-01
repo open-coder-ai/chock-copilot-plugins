@@ -6,10 +6,12 @@
         "scripts/block-no-verify.py"
       ],
       "files": {
-        "scripts/block-no-verify.py": "7e941d667272b779dafbb57f7dbae5d375ab5c1e13e4b79a405aff90cc9e4ea9",
-        "scripts/chock_shellparse/__init__.py": "6b82117d05d291181f686c89e20b52dfa98db376b3c66e135156b304fa8c1967",
+        "scripts/block-no-verify.py": "5301cf0eebfd5c68eb5428dc0c3a625d20965630891940fcddf13be5d84aaf87",
+        "scripts/chock_shellparse/__init__.py": "b340c85ef710157aa0af48733d59c2d7d891461d913c4f05ef7c6e3a39456be6",
+        "scripts/chock_shellparse/apart.py": "6568fe8e1bfab6ba54b253df18756ce25e8b7f5ae39f0e36d4fbaefa31586b33",
         "scripts/chock_shellparse/args.py": "269500b30cac358c5b98594a87f325200184111d9c9f82a7ab2df62d343d8a74",
-        "scripts/chock_shellparse/parse.py": "cd6afc73613f3a40e2b4f19804b965f918eb590078c60bc59d4f59a50b49a830",
+        "scripts/chock_shellparse/expand.py": "9bef5b69212b03e9c92be27a4604c5757ab1880b5da83376d9ff348d66941706",
+        "scripts/chock_shellparse/parse.py": "6f80215a6dee49d0c7f3a384cbaca20f0095c2f4680255ce8fa606708aa110ca",
         "scripts/chock_shellparse/quoting.py": "ee091d5620c8746ade5052049d92897e2fd859fa2d4c0e6043188b812a23e65c",
         "scripts/chock_shellparse/targets.py": "dd7a94d66bf2daa9bbdbdf863ac440e5b28a43470c2ad0c61bb4f32c70bc86a1",
         "scripts/chock_shellparse/wrappers.py": "545ccbbe00e42a953f8f51d0e8f47284da4c5a9e6393418f25850e3dc618e3c8",

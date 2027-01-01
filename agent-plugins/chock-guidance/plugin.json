@@ -1,0 +1,25 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "chock-guidance",
+  "version": "1.5.0+e3178f2ad770",
+  "description": "Chock's advice policies in one plugin: they advise and do not block.",
+  "author": {
+    "name": "chock-core"
+  },
+  "repository": "https://github.com/open-coder-ai/chock-catalog",
+  "license": "Apache-2.0",
+  "keywords": [
+    "chock",
+    "policy-as-code",
+    "bundle",
+    "advise"
+  ],
+  "extensions": {
+    "io.github.open-coder-ai": {
+      "manifest": "manifest.yaml",
+      "artifact": "bundle",
+      "enforcement": "advise",
+      "coverage_without_chock": "advisory"
+    }
+  }
+}

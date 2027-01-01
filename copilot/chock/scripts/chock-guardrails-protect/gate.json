@@ -1,0 +1,16 @@
+{
+  "kind": "script",
+  "on": [
+    "tool_use"
+  ],
+  "action": "block",
+  "message": "An agent may not change a guardrails toggle file, the log settings or an install marker. Show the person the exact `chock bundle on|off <policy-id>` or `chock install --selection <file> --trust-local <id>=<sha256>` command to run in their own shell.",
+  "outside_repo": [
+    "/*",
+    "?:/*"
+  ],
+  "params": {
+    "script": "implementations/chock-guardrails-protect-gate.py"
+  },
+  "script_base": "gate"
+}

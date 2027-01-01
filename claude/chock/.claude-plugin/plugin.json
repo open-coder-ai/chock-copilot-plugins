@@ -1,0 +1,16 @@
+{
+  "name": "chock",
+  "description": "Chock's guards in one plugin. Friction, not a security boundary. Members: scan-secrets: asks on an agent's file writes and at turn end; block-secret-store-reads: refuses a matched shell command before it runs; protect-test-integrity: blocks on an agent's file writes and at turn end; block-no-verify: refuses a matched shell command before it runs; protect-main-branch: advisory only. It is skill text, and nothing stops a violation; protect-ci-workflows: refuses a matched shell command before it runs. Asks on an agent's file writes and at turn end; pin-github-actions: blocks on an agent's file writes and at turn end; block-destructive-commands: refuses a matched shell command before it runs; protect-agent-config: refuses a matched shell command before it runs. Blocks on an agent's file writes and at turn end; agent-devenv-autoexec: blocks on an agent's file writes and at turn end; verify-dependency-exists: blocks on an agent's file writes and at turn end; lockfile-integrity: blocks on an agent's file writes and at turn end; compromised-package-ioc: blocks on an agent's file writes and at turn end; registry-config: blocks on an agent's file writes and at turn end; package-lifecycle-scripts: blocks on an agent's file writes and at turn end; block-unpinned-agent-components: blocks on an agent's file writes and at turn end; agent-permissions-scan: blocks on an agent's file writes and at turn end; block-invisible-unicode: blocks on an agent's file writes and at turn end; protect-commit-privacy: refuses a matched shell command before it runs; block-persistence-shapes: refuses a matched shell command before it runs; ask-credential-switching: refuses a matched shell command before it runs; block-unguarded-agent-spawn: refuses a matched shell command before it runs; block-unapproved-egress: refuses a matched shell command before it runs; block-curl-pipe-sh: refuses a matched shell command before it runs; task-scope: refuses a matched shell command before it runs. Blocks on an agent's file writes and at turn end; limit-diff-size: advisory only. It is skill text, and nothing stops a violation; block-test-skips: blocks on an agent's file writes and at turn end; scan-suppression-markers: asks on an agent's file writes and at turn end; guard-deletion: blocks on an agent's file writes and at turn end; scan-secrets-prompt: advisory only. It is skill text, and nothing stops a violation; scan-secret-files: blocks on an agent's file writes and at turn end; scan-secrets-entropy: asks on an agent's file writes and at turn end; block-hook-bypass-in-files: blocks on an agent's file writes and at turn end; ask-uncommitted-deletes: refuses a matched shell command before it runs; block-commit-trailers: advisory only. It is skill text, and nothing stops a violation; block-wildcard-agent-permissions: blocks on an agent's file writes and at turn end. Every member is off until a settings file turns it on.",
+  "keywords": [
+    "chock",
+    "policy-as-code",
+    "bundle"
+  ],
+  "version": "1.5.0+93c771787a38",
+  "author": {
+    "name": "chock-core"
+  },
+  "homepage": "https://chock.sh",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/open-coder-ai/chock-catalog"
+}

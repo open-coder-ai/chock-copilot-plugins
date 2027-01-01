@@ -1,0 +1,199 @@
+{
+  "bundle": "chock",
+  "default": "off",
+  "plugin_folders": [
+    "~/.agents/plugins",
+    "~/.chock/marketplace/antigravity",
+    "~/.chock/marketplace/claude-code/claude",
+    "~/.chock/marketplace/codex/codex",
+    "~/.chock/marketplace/copilot/claude",
+    "~/.chock/marketplace/devin",
+    "~/.chock/marketplace/factory-droid/chock-local/droid",
+    "~/.chock/marketplace/grok",
+    "~/.chock/marketplace/kimi-code",
+    "~/.chock/marketplace/openhands",
+    "~/.cursor/plugins/local"
+  ],
+  "members": [
+    {
+      "id": "scan-secrets",
+      "label": "production; asks: asks on an agent's file writes and at turn end",
+      "recommended": true
+    },
+    {
+      "id": "block-secret-store-reads",
+      "label": "production; blocks: refuses a matched shell command before it runs",
+      "recommended": true
+    },
+    {
+      "id": "protect-test-integrity",
+      "label": "production; blocks: blocks on an agent's file writes and at turn end",
+      "recommended": true
+    },
+    {
+      "id": "block-no-verify",
+      "label": "production; blocks: refuses a matched shell command before it runs",
+      "recommended": true
+    },
+    {
+      "id": "protect-main-branch",
+      "label": "production; advisory: advisory only. It is skill text, and nothing stops a violation",
+      "recommended": false
+    },
+    {
+      "id": "protect-ci-workflows",
+      "label": "production; asks: refuses a matched shell command before it runs. Asks on an agent's file writes and at turn end",
+      "recommended": true
+    },
+    {
+      "id": "pin-github-actions",
+      "label": "production; blocks: blocks on an agent's file writes and at turn end",
+      "recommended": true
+    },
+    {
+      "id": "block-destructive-commands",
+      "label": "production; blocks: refuses a matched shell command before it runs",
+      "recommended": true
+    },
+    {
+      "id": "protect-agent-config",
+      "label": "production; blocks: refuses a matched shell command before it runs. Blocks on an agent's file writes and at turn end",
+      "recommended": true
+    },
+    {
+      "id": "agent-devenv-autoexec",
+      "label": "draft; blocks: blocks on an agent's file writes and at turn end",
+      "recommended": true
+    },
+    {
+      "id": "verify-dependency-exists",
+      "label": "production; blocks: blocks on an agent's file writes and at turn end",
+      "recommended": false
+    },
+    {
+      "id": "lockfile-integrity",
+      "label": "draft; blocks: blocks on an agent's file writes and at turn end",
+      "recommended": false
+    },
+    {
+      "id": "compromised-package-ioc",
+      "label": "draft; blocks: blocks on an agent's file writes and at turn end",
+      "recommended": false
+    },
+    {
+      "id": "registry-config",
+      "label": "draft; blocks: blocks on an agent's file writes and at turn end",
+      "recommended": false
+    },
+    {
+      "id": "package-lifecycle-scripts",
+      "label": "draft; blocks: blocks on an agent's file writes and at turn end",
+      "recommended": false
+    },
+    {
+      "id": "block-unpinned-agent-components",
+      "label": "production; blocks: blocks on an agent's file writes and at turn end",
+      "recommended": false
+    },
+    {
+      "id": "agent-permissions-scan",
+      "label": "production; blocks: blocks on an agent's file writes and at turn end",
+      "recommended": false
+    },
+    {
+      "id": "block-invisible-unicode",
+      "label": "production; blocks: blocks on an agent's file writes and at turn end",
+      "recommended": false
+    },
+    {
+      "id": "protect-commit-privacy",
+      "label": "production; blocks: refuses a matched shell command before it runs",
+      "recommended": false
+    },
+    {
+      "id": "block-persistence-shapes",
+      "label": "production; blocks: refuses a matched shell command before it runs",
+      "recommended": false
+    },
+    {
+      "id": "ask-credential-switching",
+      "label": "production; blocks: refuses a matched shell command before it runs",
+      "recommended": false
+    },
+    {
+      "id": "block-unguarded-agent-spawn",
+      "label": "production; blocks: refuses a matched shell command before it runs",
+      "recommended": false
+    },
+    {
+      "id": "block-unapproved-egress",
+      "label": "production; blocks: refuses a matched shell command before it runs",
+      "recommended": false
+    },
+    {
+      "id": "block-curl-pipe-sh",
+      "label": "production; blocks: refuses a matched shell command before it runs",
+      "recommended": false
+    },
+    {
+      "id": "task-scope",
+      "label": "draft; blocks: refuses a matched shell command before it runs. Blocks on an agent's file writes and at turn end",
+      "recommended": false
+    },
+    {
+      "id": "limit-diff-size",
+      "label": "draft; advisory: advisory only. It is skill text, and nothing stops a violation",
+      "recommended": false
+    },
+    {
+      "id": "block-test-skips",
+      "label": "draft; blocks: blocks on an agent's file writes and at turn end",
+      "recommended": false
+    },
+    {
+      "id": "scan-suppression-markers",
+      "label": "draft; asks: asks on an agent's file writes and at turn end",
+      "recommended": false
+    },
+    {
+      "id": "guard-deletion",
+      "label": "draft; blocks: blocks on an agent's file writes and at turn end",
+      "recommended": false
+    },
+    {
+      "id": "scan-secrets-prompt",
+      "label": "draft; advisory: advisory only. It is skill text, and nothing stops a violation",
+      "recommended": false
+    },
+    {
+      "id": "scan-secret-files",
+      "label": "production; blocks: blocks on an agent's file writes and at turn end",
+      "recommended": false
+    },
+    {
+      "id": "scan-secrets-entropy",
+      "label": "production; asks: asks on an agent's file writes and at turn end",
+      "recommended": false
+    },
+    {
+      "id": "block-hook-bypass-in-files",
+      "label": "production; blocks: blocks on an agent's file writes and at turn end",
+      "recommended": false
+    },
+    {
+      "id": "ask-uncommitted-deletes",
+      "label": "draft; blocks: refuses a matched shell command before it runs",
+      "recommended": false
+    },
+    {
+      "id": "block-commit-trailers",
+      "label": "draft; advisory: advisory only. It is skill text, and nothing stops a violation",
+      "recommended": false
+    },
+    {
+      "id": "block-wildcard-agent-permissions",
+      "label": "production; blocks: blocks on an agent's file writes and at turn end",
+      "recommended": false
+    }
+  ]
+}

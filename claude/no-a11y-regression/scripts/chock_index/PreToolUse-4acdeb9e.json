@@ -7,7 +7,7 @@
       ],
       "files": {
         "scripts/gate.json": "a42d869c85289a2647da1539e7e890ddca1cc8145c602ab7d47f9647dd03cd62",
-        "scripts/gate.py": "5e2be34892e0cd53427284bfcaabf3c613e7b29a28a70f65c36ea0ea94554af8",
+        "scripts/gate.py": "c27e84e526105521649c2b308752e66443f0027e3a77f168fefc8e2a0f23d216",
         "scripts/implementations/a11y_waiver.py": "76aefce7d45dd8f20b0b806c4abd525e5a1623b923e0c557e364c150ade73bb8",
         "scripts/implementations/data/element_requirements.json": "4c29b1d780899aa26fdd5fc1b4065e04aa66fe6e27ca58a2ddaefdb224326cb5",
         "scripts/implementations/data/uninformative_names.json": "834f0f8a91decfd39dd80519b999294ff522d7a5b37dc98747af1b6952933082",

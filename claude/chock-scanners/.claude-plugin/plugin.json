@@ -1,0 +1,16 @@
+{
+  "name": "chock-scanners",
+  "description": "Chock's code scanners in one plugin. Friction, not a security boundary. Members: java-security: blocks on an agent's file writes and at turn end; agentic-code-security: blocks on an agent's file writes and at turn end; dockerfile-compose-security: blocks on an agent's file writes and at turn end; iam-policy-scan: blocks on an agent's file writes and at turn end; block-wildcard-iam: blocks on an agent's file writes and at turn end; ci-github-actions-security: blocks on an agent's file writes and at turn end; hardening-flags: blocks on an agent's file writes and at turn end; block-unsafe-code-execution: blocks on an agent's file writes and at turn end; no-a11y-regression: blocks on an agent's file writes and at turn end. Every member is off until a settings file turns it on.",
+  "keywords": [
+    "chock",
+    "policy-as-code",
+    "bundle"
+  ],
+  "version": "1.5.0+54d7f5f0e167",
+  "author": {
+    "name": "chock-core"
+  },
+  "homepage": "https://chock.sh",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/open-coder-ai/chock-catalog"
+}

@@ -1,0 +1,313 @@
+{
+  "deserialization": {
+    "jackson_default_typing": [
+      "enableDefaultTyping",
+      "activateDefaultTyping"
+    ],
+    "xstream_construction": "new XStream(",
+    "xstream_allowlist_calls": [
+      "allowTypes",
+      "allowTypeHierarchy",
+      "allowTypesByWildcard",
+      "addPermission",
+      "setupDefaultSecurity"
+    ]
+  },
+  "jwt": {
+    "unverified_calls": [
+      "parseClaimsJwt(",
+      "parseUnsecuredClaims(",
+      "Algorithm.none()",
+      "SignatureAlgorithm.NONE"
+    ],
+    "verified_siblings": [
+      "parseClaimsJws(",
+      "parseSignedClaims("
+    ],
+    "decode_without_verify": "JWT.decode(",
+    "verification_calls": [
+      "JWT.require(",
+      ".verify("
+    ]
+  },
+  "flow": {
+    "source_annotations": [
+      "@RequestParam",
+      "@PathVariable",
+      "@RequestHeader",
+      "@RequestBody",
+      "@CookieValue",
+      "@ModelAttribute",
+      "@QueryParam",
+      "@PathParam",
+      "@FormParam",
+      "@HeaderParam"
+    ],
+    "source_calls": [
+      "request.getParameter(",
+      "request.getParameterValues(",
+      "request.getHeader(",
+      "request.getQueryString(",
+      "request.getInputStream(",
+      "request.getReader(",
+      "request.getPathInfo(",
+      "request.getCookies(",
+      "getServletPath("
+    ],
+    "sanitizers": [
+      "FilenameUtils.getName(",
+      ".getFileName()",
+      "UUID.fromString(",
+      "Pattern.matches(",
+      ".matches(\"",
+      "Integer.parseInt(",
+      "Long.parseLong(",
+      "isValid",
+      "sanitize",
+      "allowlist",
+      "allowList",
+      "whitelist"
+    ],
+    "path_sinks": [
+      "new File(",
+      "new FileInputStream(",
+      "new FileOutputStream(",
+      "new RandomAccessFile(",
+      "Paths.get(",
+      "Path.of(",
+      "Files.newInputStream(",
+      "Files.newOutputStream(",
+      "Files.readAllBytes(",
+      "Files.readString(",
+      "Files.delete(",
+      "Files.copy("
+    ],
+    "stream_sinks": [
+      "new ObjectInputStream("
+    ],
+    "scalar_types": [
+      "byte",
+      "short",
+      "int",
+      "long",
+      "float",
+      "double",
+      "boolean",
+      "char",
+      "Byte",
+      "Short",
+      "Integer",
+      "Long",
+      "Float",
+      "Double",
+      "Boolean",
+      "BigDecimal",
+      "BigInteger",
+      "UUID",
+      "LocalDate",
+      "LocalDateTime",
+      "LocalTime",
+      "Instant",
+      "OffsetDateTime",
+      "ZonedDateTime",
+      "Year",
+      "YearMonth",
+      "Duration"
+    ]
+  },
+  "command": {
+    "sinks": [
+      "Runtime.getRuntime().exec(",
+      "new ProcessBuilder(",
+      ".command("
+    ]
+  },
+  "code_injection": {
+    "imports": [
+      "javax.script.",
+      "jdk.nashorn.",
+      "groovy.lang.GroovyShell",
+      "ognl.Ognl",
+      "org.mvel2.MVEL",
+      "javax.el.ExpressionFactory",
+      "jakarta.el.ExpressionFactory",
+      "javax.el.ELProcessor",
+      "jakarta.el.ELProcessor",
+      "jdk.jshell.JShell"
+    ],
+    "sinks": [
+      ".eval(",
+      ".evaluate(",
+      "Ognl.getValue(",
+      "Ognl.parseExpression(",
+      "MVEL.eval(",
+      "MVEL.compileExpression(",
+      "ExpressionFactory.createValueExpression(",
+      "ExpressionFactory.createMethodExpression("
+    ]
+  },
+  "reflection": {
+    "sinks": [
+      "Class.forName(",
+      ".loadClass(",
+      ".getMethod("
+    ]
+  },
+  "xxe": {
+    "factories": [
+      "DocumentBuilderFactory.newInstance(",
+      "SAXParserFactory.newInstance(",
+      "XMLInputFactory.newInstance(",
+      "TransformerFactory.newInstance(",
+      "SchemaFactory.newInstance(",
+      "XMLReaderFactory.createXMLReader(",
+      "new SAXReader(",
+      "new SAXBuilder(",
+      "XMLInputFactory.newFactory(",
+      "XMLInputFactory.newDefaultFactory(",
+      "DocumentBuilderFactory.newDefaultInstance(",
+      "SAXParserFactory.newDefaultInstance(",
+      "TransformerFactory.newDefaultInstance(",
+      "SchemaFactory.newDefaultInstance("
+    ],
+    "hardening": [
+      "disallow-doctype-decl",
+      "external-general-entities",
+      "XMLConstants.ACCESS_EXTERNAL_DTD",
+      "XMLConstants.ACCESS_EXTERNAL_SCHEMA",
+      "FEATURE_SECURE_PROCESSING",
+      "XMLInputFactory.SUPPORT_DTD",
+      "IS_SUPPORTING_EXTERNAL_ENTITIES"
+    ]
+  },
+  "xml_decoder": {
+    "xmldecoder_construction": "new XMLDecoder(",
+    "snakeyaml_import": "org.yaml.snakeyaml",
+    "snakeyaml_load": ".load(",
+    "unsafe_constructor_calls": [
+      "new UnsafeConstructor",
+      "new Yaml(new Constructor("
+    ]
+  },
+  "ssrf": {
+    "sinks": [
+      "new URL(",
+      "URI.create(",
+      "new URI(",
+      "HttpRequest.newBuilder(",
+      ".uri(",
+      "restTemplate.getForObject(",
+      ".getForObject(",
+      ".getForEntity(",
+      ".exchange(",
+      "new HttpGet(",
+      "new HttpPost(",
+      ".url(",
+      "Jsoup.connect("
+    ]
+  },
+  "zip_slip": {
+    "markers": [
+      "ZipEntry",
+      "JarEntry",
+      "TarArchiveEntry",
+      "ZipInputStream",
+      "ZipFile",
+      "ZipArchiveEntry",
+      "JarInputStream"
+    ],
+    "path_calls": [
+      "new File(",
+      "Paths.get(",
+      ".resolve("
+    ],
+    "hardening": [
+      ".toRealPath(",
+      ".normalize()"
+    ],
+    "startswith_check": ".startsWith("
+  },
+  "ldap": {
+    "imports": [
+      "javax.naming.directory",
+      "org.springframework.ldap"
+    ],
+    "sinks": [
+      ".search("
+    ],
+    "sanitizers": [
+      "LdapEncoder",
+      ".is("
+    ]
+  },
+  "xpath": {
+    "imports": [
+      "javax.xml.xpath"
+    ],
+    "sinks": [
+      ".compile(",
+      ".evaluate("
+    ],
+    "not_xpath": [
+      "Pattern.compile("
+    ]
+  },
+  "header_injection": {
+    "sinks": [
+      "response.setHeader(",
+      "response.addHeader(",
+      "resp.setHeader(",
+      "resp.addHeader(",
+      "httpResponse.setHeader(",
+      "httpResponse.addHeader(",
+      "new Cookie("
+    ]
+  },
+  "xss_writer": {
+    "sinks": [
+      "response.getWriter().write(",
+      "response.getWriter().print(",
+      "response.getWriter().println(",
+      "response.getOutputStream().print(",
+      "resp.getWriter().write(",
+      "resp.getWriter().print(",
+      "resp.getWriter().println("
+    ],
+    "sanitizers": [
+      "HtmlUtils.htmlEscape(",
+      "StringEscapeUtils.escapeHtml4(",
+      "Encode.forHtml(",
+      "ESAPI.encoder("
+    ]
+  },
+  "session_trust": {
+    "sinks": [
+      "session.setAttribute(",
+      "httpSession.setAttribute(",
+      "getSession().setAttribute("
+    ]
+  },
+  "regex_redos": {
+    "sinks": [
+      "Pattern.compile("
+    ],
+    "sanitizers": [
+      "Pattern.quote("
+    ]
+  },
+  "mail_injection": {
+    "guard_imports": [
+      "javax.mail",
+      "jakarta.mail"
+    ],
+    "sinks": [
+      ".setSubject(",
+      ".setFrom(",
+      ".setReplyTo(",
+      ".addRecipient(",
+      ".addRecipients(",
+      ".setRecipients(",
+      ".setRecipient("
+    ]
+  }
+}

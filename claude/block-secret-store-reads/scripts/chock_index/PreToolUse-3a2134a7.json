@@ -6,23 +6,25 @@
         "scripts/block-secret-store-reads.py"
       ],
       "files": {
-        "scripts/block-secret-store-reads.py": "5bd6e58272291570596864ec7fb7bb9a51000c8c780f47d01885f79d49fc4290",
+        "scripts/block-secret-store-reads.py": "bb09ee451a5a5349c463289fe3b8de33ed46fba9e0d64dc0aab5cffd6a43e3af",
         "scripts/chock_scan/__init__.py": "2b874f5489fb4b059b06556e17224cc796086db1deb38eb360fa645614b3bf05",
         "scripts/chock_scan/data_table.py": "a19b2df7efdd30e7bcc7ad96c6f82d43b972fd96172a819a04f218cdf9129b1e",
         "scripts/chock_scan/safe_read.py": "af2e3a989ce83c39707b652fec88461ac821f6012da80f8f4ebb58a7890b6c67",
-        "scripts/chock_shellparse/__init__.py": "6b82117d05d291181f686c89e20b52dfa98db376b3c66e135156b304fa8c1967",
+        "scripts/chock_shellparse/__init__.py": "b340c85ef710157aa0af48733d59c2d7d891461d913c4f05ef7c6e3a39456be6",
+        "scripts/chock_shellparse/apart.py": "6568fe8e1bfab6ba54b253df18756ce25e8b7f5ae39f0e36d4fbaefa31586b33",
         "scripts/chock_shellparse/args.py": "269500b30cac358c5b98594a87f325200184111d9c9f82a7ab2df62d343d8a74",
-        "scripts/chock_shellparse/parse.py": "cd6afc73613f3a40e2b4f19804b965f918eb590078c60bc59d4f59a50b49a830",
+        "scripts/chock_shellparse/expand.py": "9bef5b69212b03e9c92be27a4604c5757ab1880b5da83376d9ff348d66941706",
+        "scripts/chock_shellparse/parse.py": "6f80215a6dee49d0c7f3a384cbaca20f0095c2f4680255ce8fa606708aa110ca",
         "scripts/chock_shellparse/quoting.py": "ee091d5620c8746ade5052049d92897e2fd859fa2d4c0e6043188b812a23e65c",
         "scripts/chock_shellparse/targets.py": "dd7a94d66bf2daa9bbdbdf863ac440e5b28a43470c2ad0c61bb4f32c70bc86a1",
         "scripts/chock_shellparse/wrappers.py": "545ccbbe00e42a953f8f51d0e8f47284da4c5a9e6393418f25850e3dc618e3c8",
         "scripts/chock_shellparse/writes.py": "0dab41ca9a6f4c22ce8d046905afb9763eac39d6de6fe34b863a6d35b6fcdb83",
         "scripts/data/metadata_endpoints.json": "2763f5b58d97596811c9d90deb9b29bd82abab7db2b50009a567d0665e70097a",
-        "scripts/data/secret_stores.json": "308d3d19d3f264cc434250a47659aefb948f459620e509cfeb2d36a57f44ae2b",
+        "scripts/data/secret_stores.json": "ba2f9d6a2f158523cbe7a1cef75bd59b93289cbfdcd288d52d2b4def93d6dbde",
         "scripts/secret_metadata.py": "8a06954b1bee07ef03eb009b5ef7eb953a6c096b8a362a14cf47ada2e342485f",
-        "scripts/secret_paths.py": "f575fd48d9784c857c993901ce172beedb72192589a311864f376ebd94ff1293",
-        "scripts/secret_printers.py": "b108f5a47894fbb932b4e871433a3d810183aa57c9d2b7971fe0f41c31349519",
-        "scripts/secret_readers.py": "599ac356e44d69acc648237827fe4e04723ae4a46bcb634016c199d9fd7c2294"
+        "scripts/secret_paths.py": "1b46c6fc51669b60f2867b796ba4de7effaadb0448f8fbf22c5eee1e394d38d8",
+        "scripts/secret_printers.py": "9f0f7a3481eba1bfc2c9d87535320916b8acb958707b37ba2b044a7bc5e4f4e1",
+        "scripts/secret_readers.py": "c7e320d42b5eb1684dec035c67e0b6e461440d0db5bfc7f9abcc4a4206f21350"
       },
       "timeout": 30
     }

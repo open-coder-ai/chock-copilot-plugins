@@ -1,0 +1,13 @@
+{
+  "kind": "script",
+  "on": [
+    "commit",
+    "tool_use"
+  ],
+  "action": "block",
+  "message": "A file that a developer tool runs on its own makes it download and run code, run encoded text, skip an approval or run without anyone asking for it, or such a config cannot be read. Remove it, or ask a person to review it. A reviewed line may carry 'chock: allow <rule-id>' where the file has comments, and a JSON file a top-level \"chock:allow\" key naming the rule and the command; a person adds either in their own commit. In the agent a waiver counts only when already committed in HEAD, so an agent asks the person rather than writing it.",
+  "params": {
+    "script": "implementations/agent-devenv-autoexec-gate.py"
+  },
+  "script_base": "gate"
+}

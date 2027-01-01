@@ -21,6 +21,16 @@ _OPEN_POSITIONAL = 2  # open(file, mode): buffering and the rest go by keyword, 
 _READ_MODE = re.compile(r"[rbt]*")
 _CODE = re.compile(r"-([IEsSBuqOP]*)c")  # `-c`, `-Ic`: the letters before c are flags too
 _EXPANDS = re.compile(r"[$`]")  # a `-c` word the shell may expand: the code Python gets is not the text shown
+_LONGEST = 20_000  # characters of script: a longer one is not proved, so that the proof's time stays bounded
+# Python can read other text than `ast` is given here: a lone carriage return ends a line for it, and a coding line
+# changes how the bytes are read.
+_CONTROL = re.compile(r"[\x00-\x08\x0b-\x1f\x7f-\x9f]")
+_CODING = re.compile(r"#[^\n]*coding[:=]")
+
+
+def provable(script: str) -> bool:
+    """Whether a script is one a proof can cover: short, and read by Python as `ast` reads it here."""
+    return len(script) <= _LONGEST and not _CONTROL.search(script) and not _CODING.search(script)
 
 
 def _isolated(flags: list[str]) -> bool:
@@ -97,6 +107,9 @@ def read_only(name: str, args: list[str], scripts: list[str]) -> bool:
 
 def _subset(scripts: list[str]) -> bool:
     """Whether every script parses and stays inside the read-only subset."""
+    # a backslash: the shell rewrites it in an unquoted here-document before Python reads it
+    if not all(provable(s) and "\\" not in s for s in scripts):
+        return False
     try:
         trees = [ast.parse(s) for s in scripts]
     except (SyntaxError, ValueError, RecursionError, MemoryError):
@@ -148,3 +161,19 @@ def inline(name: str, args: list[str]) -> list[str] | None:
         return None
     flags = [*args[:-2], *([f"-{found.group(1)}"] if found.group(1) else [])]
     return [*args[:-1], _strip(args[-1])] if _isolated(flags) and _subset([args[-1]]) else None
+
+
+def one_liner(name: str, args: list[str]) -> list[str] | None:
+    """`inline`, and `python -c CODE` without -I when CODE imports nothing (no module a file in the working directory
+    could stand in for) and opens a literal path to read."""
+    if (code := inline(name, args)) is not None:
+        return code
+    found = _CODE.fullmatch(args[-2]) if len(args) > 1 and _python(name) else None
+    if found is None or _EXPANDS.search(args[-1]):
+        return None
+    flags = [*args[:-2], *([f"-{found.group(1)}"] if found.group(1) else [])]
+    if not all(_FLAGS.fullmatch(a) for a in flags) or not _subset([args[-1]]):
+        return None
+    imports = any(isinstance(n, (ast.Import, ast.ImportFrom)) for n in ast.walk(ast.parse(args[-1])))
+    stripped = _strip(args[-1])
+    return None if imports or stripped == args[-1] else [*args[:-1], stripped]

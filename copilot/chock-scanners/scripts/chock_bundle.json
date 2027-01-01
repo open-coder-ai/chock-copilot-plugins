@@ -1,0 +1,64 @@
+{
+  "bundle": "chock-scanners",
+  "default": "off",
+  "plugin_folders": [
+    "~/.agents/plugins",
+    "~/.chock/marketplace/antigravity",
+    "~/.chock/marketplace/claude-code/claude",
+    "~/.chock/marketplace/codex/codex",
+    "~/.chock/marketplace/copilot/claude",
+    "~/.chock/marketplace/devin",
+    "~/.chock/marketplace/factory-droid/chock-local/droid",
+    "~/.chock/marketplace/grok",
+    "~/.chock/marketplace/kimi-code",
+    "~/.chock/marketplace/openhands",
+    "~/.cursor/plugins/local"
+  ],
+  "members": [
+    {
+      "id": "java-security",
+      "label": "draft; blocks: blocks on an agent's file writes and at turn end",
+      "recommended": false
+    },
+    {
+      "id": "agentic-code-security",
+      "label": "draft; blocks: blocks on an agent's file writes and at turn end",
+      "recommended": false
+    },
+    {
+      "id": "dockerfile-compose-security",
+      "label": "production; blocks: blocks on an agent's file writes and at turn end",
+      "recommended": false
+    },
+    {
+      "id": "iam-policy-scan",
+      "label": "production; blocks: blocks on an agent's file writes and at turn end",
+      "recommended": false
+    },
+    {
+      "id": "block-wildcard-iam",
+      "label": "draft; blocks: blocks on an agent's file writes and at turn end",
+      "recommended": false
+    },
+    {
+      "id": "ci-github-actions-security",
+      "label": "draft; blocks: blocks on an agent's file writes and at turn end",
+      "recommended": false
+    },
+    {
+      "id": "hardening-flags",
+      "label": "draft; blocks: blocks on an agent's file writes and at turn end",
+      "recommended": false
+    },
+    {
+      "id": "block-unsafe-code-execution",
+      "label": "draft; blocks: blocks on an agent's file writes and at turn end",
+      "recommended": false
+    },
+    {
+      "id": "no-a11y-regression",
+      "label": "draft; blocks: blocks on an agent's file writes and at turn end",
+      "recommended": false
+    }
+  ]
+}
