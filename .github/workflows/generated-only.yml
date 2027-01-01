@@ -24,6 +24,9 @@ jobs:
           persist-credentials: false
           path: dist
 
+      - name: Check that the README keeps the note on a stranger's code
+        run: python3 -I dist/.github/check_readme.py
+
       # The catalog is checked out first because it names the framework. `.framework-ref`
       # is the emitter version this catalog's published output is defined against, so the
       # only build that can prove this tree came from the catalog is a build with that
